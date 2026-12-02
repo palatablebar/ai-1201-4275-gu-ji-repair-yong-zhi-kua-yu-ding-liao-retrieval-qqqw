@@ -1,0 +1,11 @@
+[project]
+name = "repairpaper"
+version = "0.1.0"
+description = "古籍修复用纸跨语订料检索"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

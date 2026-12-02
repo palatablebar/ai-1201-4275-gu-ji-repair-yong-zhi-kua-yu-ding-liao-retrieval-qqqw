@@ -1,0 +1,16 @@
+{
+  "query": "楮紙 こうぞ kozo 顺纹 20 gsm",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "original_fiber": "kozo-old",
+    "grain_requested": "long",
+    "required_gsm": 20,
+    "intake_at": 20000,
+    "min_stock_sheets": 6.0,
+    "min_fiber_strength": 18.0,
+    "minimum_wet_strength": 10.0
+  }
+}

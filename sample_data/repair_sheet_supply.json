@@ -1,0 +1,467 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "bilingual_pulp": [
+        {
+          "ref": "desk-phrase",
+          "form": "楮紙",
+          "expansions": [
+            "楮纤维修复纸"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "kozo",
+          "expansions": [
+            "longfiber"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "sheet_stock": [
+        {
+          "ref": "replacement-a",
+          "label": "东库楮纤维薄补纸",
+          "group": "north",
+          "field": "楮纤维修复纸 楮纸库存。楮紙 こうぞ kozo 顺纹 20 gsm。",
+          "keywords": [
+            "楮纤维修复纸",
+            "楮纸库存",
+            "longfiber"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "pulp_code": "kozo-old",
+          "paper_gsm": 43.2,
+          "grain": [
+            "long"
+          ],
+          "paper_family": "first-family",
+          "sheet_at": 19988,
+          "stock_sheets": 6.0,
+          "paper_square": 60.0,
+          "paper_delay": 8.0,
+          "fiber_strength": 18.0,
+          "secondary_pulp": 4.0,
+          "sheet_distance": 12.0,
+          "patch_reach": 24.0,
+          "paper_caliper": 4.0,
+          "wet_strength": 10.0,
+          "absorb_time": 8.0,
+          "wood_ash": 2.0,
+          "grain_angle": 12.0,
+          "long_fiber": 55.0,
+          "sheet_fold": 3.0,
+          "edge_distortion": 2.0,
+          "supplier_age": 12.0,
+          "lot_variance": 3.0,
+          "run_yield": 20.0,
+          "drying_span": 14.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "西库同源手工楮纸",
+          "group": "south",
+          "field": "西库同源手工楮纸",
+          "keywords": [
+            "auxiliary-routing"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "pulp_code": "kozo-b",
+          "paper_gsm": 48,
+          "grain": [
+            "long"
+          ],
+          "paper_family": "second-family",
+          "sheet_at": 19982,
+          "stock_sheets": 7.0,
+          "paper_square": 54.0,
+          "paper_delay": 6.0,
+          "fiber_strength": 20.25,
+          "secondary_pulp": 2.75,
+          "sheet_distance": 10.0,
+          "patch_reach": 21.5,
+          "paper_caliper": 3.25,
+          "wet_strength": 12.0,
+          "absorb_time": 6.5,
+          "wood_ash": 1.5,
+          "grain_angle": 9.5,
+          "long_fiber": 61.0,
+          "sheet_fold": 2.25,
+          "edge_distortion": 1.25,
+          "supplier_age": 10.0,
+          "lot_variance": 2.0,
+          "run_yield": 23.0,
+          "drying_span": 12.0
+        },
+        {
+          "ref": "replacement-c",
+          "label": "条帘纹旧式补纸",
+          "group": "north",
+          "field": "楮纤维修复纸 楮纸库存。楮紙 こうぞ kozo 顺纹 20 gsm。",
+          "keywords": [
+            "楮纤维修复纸",
+            "楮纸库存"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "pulp_code": "kozo-b-branch",
+          "paper_gsm": 31.68,
+          "grain": [
+            "other"
+          ],
+          "paper_family": "first-family",
+          "sheet_at": 19968,
+          "stock_sheets": 5.0,
+          "paper_square": 66.0,
+          "paper_delay": 10.0,
+          "fiber_strength": 15.75,
+          "secondary_pulp": 5.25,
+          "sheet_distance": 14.0,
+          "patch_reach": 26.5,
+          "paper_caliper": 4.75,
+          "wet_strength": 8.0,
+          "absorb_time": 9.5,
+          "wood_ash": 2.5,
+          "grain_angle": 14.5,
+          "long_fiber": 49.0,
+          "sheet_fold": 3.75,
+          "edge_distortion": 2.75,
+          "supplier_age": 14.0,
+          "lot_variance": 4.0,
+          "run_yield": 17.0,
+          "drying_span": 16.0
+        },
+        {
+          "ref": "replacement-d",
+          "label": "停供湿强样张",
+          "group": "south",
+          "field": "楮纸库存 longfiber。工作登记更新后生效。",
+          "keywords": [
+            "楮纤维修复纸",
+            "楮纸库存"
+          ],
+          "location_code": "focus-a",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "pulp_code": "kozo-b-retired",
+          "paper_gsm": 31.68,
+          "grain": [
+            "long"
+          ],
+          "paper_family": "second-family",
+          "sheet_at": 20062,
+          "stock_sheets": 10.0,
+          "paper_square": 108.0,
+          "paper_delay": 13.0,
+          "fiber_strength": 24.75,
+          "secondary_pulp": 7.75,
+          "sheet_distance": 18.0,
+          "patch_reach": 44.0,
+          "paper_caliper": 10.0,
+          "wet_strength": 16.0,
+          "absorb_time": 20.0,
+          "wood_ash": 3.5,
+          "grain_angle": 32.0,
+          "long_fiber": 73.0,
+          "sheet_fold": 5.25,
+          "edge_distortion": 4.25,
+          "supplier_age": 19.0,
+          "lot_variance": 6.0,
+          "run_yield": 30.0,
+          "drying_span": 30.0
+        }
+      ],
+      "fiber_alias_graph": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "kozo-old",
+          "target": "kozo-b",
+          "cost": 2,
+          "cap": 5
+        },
+        {
+          "ref": "branch-via",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "kozo-b",
+          "target": "kozo-b-branch",
+          "cost": 1,
+          "cap": 5
+        },
+        {
+          "ref": "obsolete-turn",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "kozo-old",
+          "target": "kozo-b-retired",
+          "cost": 1,
+          "cap": 5,
+          "ends": 20000
+        }
+      ],
+      "paper_tolerances": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "low": 6,
+          "high": 48,
+          "margin": 0.15
+        }
+      ],
+      "grain_direction": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "offers": [
+            "long",
+            "short"
+          ],
+          "requires": [
+            "long"
+          ],
+          "unknown": false
+        }
+      ],
+      "sheet_ancestry": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "field": "sheet_at",
+          "ceiling": 20200,
+          "tenure": 2
+        }
+      ],
+      "conservation_order": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "楮紙 こうぞ kozo 顺纹 20 gsm",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "original_fiber": "kozo-old",
+      "grain_requested": "long",
+      "required_gsm": 20,
+      "intake_at": 20000,
+      "min_stock_sheets": 6.0,
+      "min_fiber_strength": 18.0,
+      "minimum_wet_strength": 10.0
+    }
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "双语纤维词表换版后复核订料和停供撤回",
+    "operations": {
+      "bilingual_pulp": [
+        {
+          "ref": "desk-phrase",
+          "form": "楮紙",
+          "expansions": [
+            "楮纸库存",
+            "longfiber"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "sheet_stock": [
+        {
+          "ref": "replacement-b",
+          "label": "西库同源手工楮纸",
+          "group": "south",
+          "field": "西库同源手工楮纸",
+          "keywords": [
+            "auxiliary-routing"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "pulp_code": "kozo-b",
+          "paper_gsm": 48,
+          "grain": [
+            "long"
+          ],
+          "paper_family": "second-family",
+          "sheet_at": 19982,
+          "paper_square": 54.0,
+          "paper_delay": 6.0,
+          "secondary_pulp": 2.75,
+          "sheet_distance": 10.0,
+          "patch_reach": 21.5,
+          "wet_strength": 12.0,
+          "absorb_time": 6.5,
+          "wood_ash": 1.5,
+          "grain_angle": 9.5,
+          "long_fiber": 61.0,
+          "sheet_fold": 2.25,
+          "edge_distortion": 1.25,
+          "supplier_age": 10.0,
+          "lot_variance": 2.0,
+          "run_yield": 23.0,
+          "drying_span": 12.0,
+          "pulp_supplier_sheet": {
+            "paper_lot": "PPR-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "PPR:stock-sheets": {
+                "unit": "张",
+                "quantity": 7.0
+              },
+              "PPR:fiber-strength": {
+                "unit": "kN",
+                "quantity": 0.02025
+              },
+              "PPR:paper-caliper": {
+                "unit": "cm",
+                "quantity": 0.325
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "西库同源手工楮纸",
+          "group": "south",
+          "field": "西库同源手工楮纸",
+          "keywords": [
+            "auxiliary-routing"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "pulp_code": "kozo-b",
+          "paper_gsm": 48,
+          "grain": [
+            "long"
+          ],
+          "paper_family": "second-family",
+          "sheet_at": 19982,
+          "paper_square": 54.0,
+          "paper_delay": 6.0,
+          "secondary_pulp": 2.75,
+          "sheet_distance": 10.0,
+          "patch_reach": 21.5,
+          "wet_strength": 12.0,
+          "absorb_time": 6.5,
+          "wood_ash": 1.5,
+          "grain_angle": 9.5,
+          "long_fiber": 61.0,
+          "sheet_fold": 2.25,
+          "edge_distortion": 1.25,
+          "supplier_age": 10.0,
+          "lot_variance": 2.0,
+          "run_yield": 23.0,
+          "drying_span": 12.0,
+          "pulp_supplier_sheet": {
+            "paper_lot": "PPR-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "PPR:stock-sheets": {
+                "unit": "unknown-scale-PPR",
+                "quantity": 1
+              },
+              "PPR:fiber-strength": {
+                "unit": "kN",
+                "quantity": 0.02025
+              },
+              "PPR:paper-caliper": {
+                "unit": "cm",
+                "quantity": 0.325
+              }
+            }
+          }
+        }
+      ],
+      "conservation_order": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    },
+    "withdrawals": {
+      "replacement-a": true
+    }
+  },
+  "degraded": {
+    "query": "楮紙 こうぞ kozo 顺纹 20 gsm",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "original_fiber": "kozo-old",
+      "grain_requested": "long",
+      "required_gsm": 20,
+      "intake_at": 20000,
+      "min_stock_sheets": 6.0,
+      "min_fiber_strength": 18.0,
+      "minimum_wet_strength": 10.0
+    }
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "楮紙 こうぞ kozo 顺纹 20 gsm",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "original_fiber": "kozo-old",
+      "grain_requested": "long",
+      "required_gsm": 20,
+      "intake_at": 20000,
+      "min_stock_sheets": 6.0,
+      "min_fiber_strength": 18.0,
+      "minimum_wet_strength": 10.0
+    }
+  }
+}
