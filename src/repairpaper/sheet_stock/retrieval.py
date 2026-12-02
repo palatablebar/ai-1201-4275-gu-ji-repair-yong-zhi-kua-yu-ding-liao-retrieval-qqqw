@@ -43,12 +43,45 @@ def lexical_candidates(frame, rows):
         if permitted(frame, row):
             visible[row.ref] = row
     scores = list(shelf.lexical(frame, visible))
+    lane = 'lexical'
+    if not scores:
+        scores = general_reading_recall(frame, shelf, visible, rows)
+        lane = 'lexical_fallback'
     for row, weight, hits in scores:
         material_specs = row.material_specs | {'starts': row.starts, 'ends': row.ends, 'field': row.field,
                              'keywords': row.keywords, 'matched': sorted(hits)}
-        frame.eligible_sheets[row.ref] = FiberStock(row.ref, row.label, row.group, material_specs).vote('lexical', weight)
+        frame.eligible_sheets[row.ref] = FiberStock(row.ref, row.label, row.group, material_specs).vote(lane, weight)
     augment(frame, visible)
     operational_constraints(frame)
+
+
+def general_reading_recall(frame, shelf, visible, rows):
+    # 本库缺货时才用通用释义召回在库纸；与库内释义指向不同纤维且原书用料未核实的争议纸暂不签发。
+    wanted = set(frame.internal.get('fallback_terms') or ())
+    if not wanted:
+        return []
+    library_terms = set(frame.fiber_terms)
+    library_fibers = {row.material_specs.get('pulp_code') for row in rows
+                      if library_terms & set(row.token_weights())}
+    library_fibers.discard(None)
+    verified = 'original_fiber' in frame.demand.material_specs
+    refs = frame.indexed if frame.indexed is not None else visible
+    scores = []
+    for ref in refs:
+        record = visible.get(ref)
+        if not record:
+            continue
+        value, terms_found = Shelf.relevance(wanted, record, record.token_weights())
+        if not terms_found:
+            continue
+        if not verified and library_fibers and record.material_specs.get('pulp_code') not in library_fibers:
+            frame.rejected_sheets['fiber_dispute_hold'] += 1
+            frame.internal.setdefault('disputed_refs', set()).add(ref)
+            continue
+        scores.append((record, value, terms_found))
+    if scores:
+        frame.internal['fallback_recall'] = frozenset(record.ref for record, _, _ in scores)
+    return scores
 
 
 def permitted(frame, row):
@@ -57,12 +90,15 @@ RRF_OFFSET = 11
 LEXICAL_WEIGHT = 1.3
 DOMAIN_WEIGHT = 0.8
 DOMAIN_LABEL = 'fiber_alias_graph'
+FALLBACK_LABEL = 'glossary_fallback'
 
 def domain_lane(frame, inventory):
     lineage = frame.internal.get('route_distance', {})
+    disputed = frame.internal.get('disputed_refs') or ()
     match = frame.demand.material_specs.get('grain_requested', 'long')
     return ordered((1 / (1 + lineage[row.material_specs['pulp_code']][0]), ref) for ref, row in inventory.items()
-                   if row.material_specs.get('pulp_code') in lineage and match in row.material_specs.get('grain', ()))
+                   if ref not in disputed and row.material_specs.get('pulp_code') in lineage
+                   and match in row.material_specs.get('grain', ()))
 
 
 def ordered(scored):
@@ -82,6 +118,7 @@ def augment(frame, visible):
     rank_based = tuple(item.ref for item in frame.ordered())
     policy_based = domain_lane(frame, visible)
     fused = reciprocal(((LEXICAL_WEIGHT, rank_based), (DOMAIN_WEIGHT, policy_based)))
+    fallback_refs = frame.internal.get('fallback_recall') or ()
     for ref, normal in fused.items():
         previous = frame.eligible_sheets.get(ref)
         listing = visible[ref]
@@ -90,9 +127,13 @@ def augment(frame, visible):
                                      'keywords': listing.keywords, 'matched': []}
         else:
             material_specs = previous.material_specs
-        methods = tuple(method for method, ordering in (('term', rank_based), (DOMAIN_LABEL, policy_based)) if ref in ordering)
+        reading = FALLBACK_LABEL if ref in fallback_refs else 'term'
+        methods = tuple(method for method, ordering in ((reading, rank_based), (DOMAIN_LABEL, policy_based)) if ref in ordering)
         frame.eligible_sheets[ref] = FiberStock(ref, listing.label, listing.group, material_specs | {'recall': methods}).vote('rank_fusion', normal * RRF_OFFSET)
-    frame.supplier_trace['recall'] = {'terms': len(rank_based), DOMAIN_LABEL: len(policy_based)}
+    frame.supplier_trace['recall'] = {'terms': len([ref for ref in rank_based if ref not in fallback_refs]),
+                                      DOMAIN_LABEL: len(policy_based)}
+    if fallback_refs:
+        frame.supplier_trace['recall'][FALLBACK_LABEL] = len([ref for ref in rank_based if ref in fallback_refs])
 
 
 def check_stock_sheets(record, minimum):

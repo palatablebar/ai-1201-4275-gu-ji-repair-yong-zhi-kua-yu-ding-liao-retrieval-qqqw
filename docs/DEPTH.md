@@ -25,3 +25,6 @@
 | TRAP-14 | 同一批内重复业务键被一并隔离。 | `src/repairpaper/bilingual_pulp/service.py` | `tests/test_bilingual_pulp.py::TestBusinessRules::test_reject_duplicate_references` |
 | TRAP-20 | 存在环时只保留已经确定的最短合法路径。 | `src/repairpaper/fiber_alias_graph/transitions.py` | `tests/test_fiber_alias_graph.py::TestBusinessRules::test_transfer_cycle` |
 | TRAP-36 | 封顶等于下限时计算有效余量，禁止除零。 | `src/repairpaper/paper_tolerances/decisions.py` | `tests/test_paper_tolerances.py::TestBusinessRules::test_degenerate_capacity_range` |
+| TRAP-61 | 本库缺货时通用释义作为独立召回通道，不与库内释义混排。 | `src/repairpaper/sheet_stock/retrieval.py` | `tests/test_sheet_stock.py::TestBusinessRules::test_general_reading_recalled_when_library_out_of_stock` |
+| TRAP-62 | 两种释义指向不同纤维且原书用料未核实，争议纸暂不签发。 | `src/repairpaper/sheet_stock/retrieval.py` | `tests/test_sheet_stock.py::TestBusinessRules::test_disputed_fiber_held_until_original_verified` |
+| TRAP-63 | 词表改版使旧释义失效后，只靠旧释义召回的纸不再出单。 | `src/repairpaper/bilingual_pulp/rewrite.py` | `tests/test_release_lifecycle.py::TestGlossaryFallbackLifecycle::test_general_reading_signs_held_and_retired` |

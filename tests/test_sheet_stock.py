@@ -19,6 +19,20 @@ def incoming(at=CLOCK, **material_specs):
     return RestorationReview(PaperInquiry.parse(request))
 
 
+def incoming_unverified(at=CLOCK):
+    facts = {name: value for name, value in DATA['demand']['facts'].items()
+             if name in BASE_FACTS and name != 'original_fiber'}
+    return RestorationReview(PaperInquiry.parse(DATA['demand'] | {'at': at, 'facts': facts}))
+
+
+LIBRARY_SHEET = {'ref': 'library-sheet', 'label': '库内楮纤维补纸', 'group': 'north',
+                 'field': '楮纤维修复纸', 'keywords': ['楮纤维修复纸'], 'location_code': 'focus-a',
+                 'starts': 100, 'ends': 150, 'pulp_code': 'kozo-old', 'grain': ['long'], 'stock_sheets': 5}
+GENERAL_SHEET = {'ref': 'general-sheet', 'label': '通用长纤补纸', 'group': 'south',
+                 'field': 'longfiber', 'keywords': ['longfiber'], 'location_code': 'focus-b',
+                 'starts': 100, 'pulp_code': 'kozo-b', 'grain': ['long'], 'stock_sheets': 9}
+
+
 class TestBusinessRules(TestCase):
     def test_reject_duplicate_references(self):
         # TRAP-14: same sheet has two competing updates for a single business key.
@@ -68,3 +82,43 @@ class TestBusinessRules(TestCase):
         pairs = list(service.index_rows(ROWS))
         self.assertEqual(len(set(pairs)), len(pairs))
         self.assertGreater(len(pairs), len(ROWS))
+
+    def test_general_reading_recalled_when_library_out_of_stock(self):
+        # TRAP-61: 本库缺货时，通用释义作为独立召回通道补回在库替代纸。
+        frame = incoming(at=200)
+        frame.fiber_terms = ('楮纤维修复纸',)
+        frame.internal['fallback_terms'] = ('longfiber',)
+        service.evaluate(frame, [LIBRARY_SHEET, GENERAL_SHEET])
+        self.assertNotIn('library-sheet', frame.eligible_sheets)
+        self.assertIn('general-sheet', frame.eligible_sheets)
+        entry = frame.eligible_sheets['general-sheet']
+        self.assertIn('glossary_fallback', entry.material_specs['recall'])
+        self.assertEqual(frame.supplier_trace['recall']['glossary_fallback'], 1)
+
+    def test_fallback_not_mixed_when_library_has_stock(self):
+        # 库内释义有在库结果时，通用释义不参与召回，排序不受干扰。
+        frame = incoming(at=120)
+        frame.fiber_terms = ('楮纤维修复纸',)
+        frame.internal['fallback_terms'] = ('longfiber',)
+        service.evaluate(frame, [LIBRARY_SHEET, GENERAL_SHEET])
+        self.assertIn('library-sheet', frame.eligible_sheets)
+        self.assertNotIn('general-sheet', frame.eligible_sheets)
+        self.assertNotIn('fallback_recall', frame.internal)
+
+    def test_disputed_fiber_held_until_original_verified(self):
+        # TRAP-62: 两种释义指向不同纤维且原书用料未核实，争议纸暂不签发。
+        frame = incoming_unverified(at=200)
+        frame.fiber_terms = ('楮纤维修复纸',)
+        frame.internal['fallback_terms'] = ('longfiber',)
+        service.evaluate(frame, [LIBRARY_SHEET, GENERAL_SHEET])
+        self.assertNotIn('general-sheet', frame.eligible_sheets)
+        self.assertEqual(frame.rejected_sheets['fiber_dispute_hold'], 1)
+
+    def test_same_fiber_reading_is_not_disputed(self):
+        # 两种释义指向同一纤维时不构成争议，通用释义召回的在库纸照常进入订料流程。
+        frame = incoming_unverified(at=200)
+        frame.fiber_terms = ('楮纤维修复纸',)
+        frame.internal['fallback_terms'] = ('longfiber',)
+        service.evaluate(frame, [LIBRARY_SHEET, dict(GENERAL_SHEET, pulp_code='kozo-old')])
+        self.assertIn('general-sheet', frame.eligible_sheets)
+        self.assertEqual(frame.rejected_sheets['fiber_dispute_hold'], 0)

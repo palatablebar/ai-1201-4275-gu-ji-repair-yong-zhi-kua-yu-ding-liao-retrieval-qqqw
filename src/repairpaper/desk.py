@@ -118,7 +118,8 @@ class PaperDesk:
                 frame.inventory_profiles[module.STAGE] = {'version': profile, 'digest': digest[:16]}
                 if module is INVENTORY:
                     fiber_alias_graph.prepare(frame, source.get(fiber_alias_graph.STAGE, (0, '', []))[2])
-                    frame.indexed = self.journal.find_refs(db, module.STAGE, profile, frame.fiber_terms)
+                    clues = tuple(frame.fiber_terms) + tuple(frame.internal.get('fallback_terms', ()))
+                    frame.indexed = self.journal.find_refs(db, module.STAGE, profile, clues)
                 module.evaluate(frame, rows)
             exposure = self.journal.record_lookup(db, demand, revision, frame.supplier_trace.get('remember'),
                                                   len(frame.order_lines), frame.supplier_trace.pop('allocation', None))

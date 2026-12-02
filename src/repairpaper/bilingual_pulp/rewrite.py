@@ -56,6 +56,22 @@ def rewrite(frame, rows):
     if cycles:
         frame.rejected_sheets['alias_cycle_stopped'] += len(cycles)
     annotate(frame, normalized, expansions)
+    general_reading(frame, rows, cleaned)
+
+
+def general_reading(frame, rows, cleaned):
+    # 通用词表是独立的召回通道：本库缺货时才启用，两种释义不混入同一次排序。
+    if frame.demand.scope == 'global':
+        return
+    dictionary = resolve_glossary(rows, 'global', frame.demand.at)
+    expansions, triggered, cycles = resolve_terms(cleaned, dictionary, matcher)
+    clue_tokens = tuple(dict.fromkeys(token for form in (cleaned, *expansions) for token in terms(form)))[:40]
+    if all(token in frame.fiber_terms for token in clue_tokens):
+        return
+    frame.internal['fallback_terms'] = clue_tokens
+    shadowed = [ref for ref in triggered if ref not in set(frame.supplier_trace.get('glossary_rules', ()))]
+    if shadowed:
+        frame.supplier_trace['fallback_glossary_rules'] = shadowed
 
 
 def normalize(demand):

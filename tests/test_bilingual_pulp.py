@@ -69,3 +69,36 @@ class TestBusinessRules(TestCase):
         service.evaluate(result, [one, two])
         self.assertEqual(result.rejected_sheets['alias_cycle_stopped'], 1)
         self.assertEqual(len(result.fiber_terms), len(set(result.fiber_terms)))
+
+    def test_general_reading_kept_as_separate_fallback(self):
+        # TRAP-61: 库内释义优先；通用释义留作独立召回通道，不混入主词表。
+        scoped = {'ref': 'desk-kozo', 'form': 'kozo', 'expansions': ['deskfiber'], 'scope': 'desk',
+                  'priority': 4, 'starts': 100}
+        general = {'ref': 'general-kozo', 'form': 'kozo', 'expansions': ['generalfiber'], 'scope': 'global',
+                   'starts': 100}
+        frame = incoming()
+        service.evaluate(frame, [scoped, general])
+        self.assertIn('deskfiber', frame.fiber_terms)
+        self.assertNotIn('generalfiber', frame.fiber_terms)
+        self.assertIn('generalfiber', frame.internal['fallback_terms'])
+        self.assertEqual(frame.supplier_trace['fallback_glossary_rules'], ['general-kozo'])
+
+    def test_global_scope_reads_general_glossary_directly(self):
+        scoped = {'ref': 'desk-kozo', 'form': 'kozo', 'expansions': ['deskfiber'], 'scope': 'desk',
+                  'priority': 4, 'starts': 100}
+        general = {'ref': 'general-kozo', 'form': 'kozo', 'expansions': ['generalfiber'], 'scope': 'global',
+                   'starts': 100}
+        frame = RestorationReview(PaperInquiry.parse(DATA['demand'] | {'scope': 'global'}))
+        service.evaluate(frame, [scoped, general])
+        self.assertIn('generalfiber', frame.fiber_terms)
+        self.assertNotIn('fallback_terms', frame.internal)
+
+    def test_matching_readings_set_no_fallback(self):
+        scoped = {'ref': 'desk-kozo', 'form': 'kozo', 'expansions': ['sharedfiber'], 'scope': 'desk',
+                  'priority': 4, 'starts': 100}
+        general = {'ref': 'general-kozo', 'form': 'kozo', 'expansions': ['sharedfiber'], 'scope': 'global',
+                   'starts': 100}
+        frame = incoming()
+        service.evaluate(frame, [scoped, general])
+        self.assertIn('sharedfiber', frame.fiber_terms)
+        self.assertNotIn('fallback_terms', frame.internal)
